@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_cocina_comunidad.Board">
+        <div class="o_action o_kds">
+            <t t-if="this.state.board">
+                <header class="o_kds_header">
+                    <button class="btn btn-secondary" t-on-click="() => this.back()">Volver</button>
+                    <h2 class="m-0 me-auto" t-out="this.state.board.station.name"/>
+                    <span t-if="this.state.offline" class="badge text-bg-danger fs-6">Sin conexión</span>
+                    <button class="btn btn-secondary" t-on-click="() => this.recall()">Recuperar último</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.state.showTotals = !this.state.showTotals">Totales</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.toggleSound()" t-out="this.state.sound ? 'Sonido: sí' : 'Sonido: no'"/>
+                    <button class="btn btn-secondary" t-on-click="() => this.fullscreen()">Pantalla completa</button>
+                </header>
+                <div class="o_kds_body">
+                    <aside t-if="this.state.showTotals" class="o_kds_totals">
+                        <h4>Por preparar</h4>
+                        <div t-if="!this.state.board.totals.length" class="opacity-75">Nada pendiente</div>
+                        <div t-foreach="this.state.board.totals" t-as="total" t-key="total.name + total.attributes" class="o_kds_total">
+                            <strong t-out="this.qty(total.qty)"/>
+                            <span><t t-out="total.name"/><small t-if="total.attributes" class="d-block opacity-75" t-out="total.attributes"/></span>
+                        </div>
+                    </aside>
+                    <section t-foreach="this.columns" t-as="column" t-key="column.key" class="o_kds_column" t-att-data-state="column.key">
+                        <h3 t-attf-class="o_kds_column_title text-bg-{{ column.css }}">
+                            <t t-out="column.title"/> (<t t-out="this.tickets(column.key).length"/>)
+                        </h3>
+                        <div class="o_kds_cards">
+                            <article t-foreach="this.tickets(column.key)" t-as="ticket" t-key="ticket.id" t-attf-class="o_kds_card {{ this.urgency(ticket) }}">
+                                <div class="o_kds_card_head">
+                                    <strong class="fs-4" t-out="ticket.title"/>
+                                    <span t-if="ticket.held" class="badge text-bg-secondary">En espera</span>
+                                    <span t-else="" class="o_kds_timer" t-out="this.elapsed(ticket)"/>
+                                </div>
+                                <div class="small opacity-75">
+                                    #<t t-out="ticket.number"/> · <t t-out="ticket.config"/>
+                                    <t t-if="ticket.floor"> · <t t-out="ticket.floor"/></t>
+                                    <t t-if="ticket.guests"> · <t t-out="ticket.guests"/> pers.</t>
+                                    <t t-if="ticket.user"> · <t t-out="ticket.user"/></t>
+                                </div>
+                                <div t-if="ticket.preset" class="badge text-bg-info mt-1">
+                                    <t t-out="ticket.preset"/>
+                                    <t t-if="ticket.preset_time"> · <t t-out="this.hour(ticket.preset_time)"/></t>
+                                </div>
+                                <div t-if="ticket.note" class="o_kds_note" t-out="ticket.note"/>
+                                <ul class="o_kds_lines">
+                                    <li t-foreach="ticket.lines" t-as="line" t-key="line.id">
+                                        <button type="button" t-attf-class="o_kds_line o_kds_line_{{ line.state }} {{ line.held ? 'o_kds_line_held' : '' }} {{ line.qty > 0 ? '' : 'o_kds_line_void' }}" t-on-click="() => this.toggleLine(line)">
+                                            <strong class="o_kds_qty" t-out="this.qty(line.qty > 0 ? line.qty : line.cancelled)"/>
+                                            <span class="flex-grow-1">
+                                                <span class="o_kds_name" t-out="line.name"/>
+                                                <small t-if="line.combo" class="d-block opacity-75">Combo: <t t-out="line.combo"/></small>
+                                                <small t-if="line.attributes" class="d-block" t-out="line.attributes"/>
+                                                <small t-if="line.note" class="d-block o_kds_note" t-out="line.note"/>
+                                                <small t-if="line.course" class="d-block opacity-75"><t t-out="line.course"/><t t-if="line.held"> (en espera)</t></small>
+                                                <small t-if="line.qty &lt;= 0" class="d-block text-danger fw-bold">ANULADO: toque para quitar</small>
+                                                <small t-elif="line.cancelled" class="d-block text-danger fw-bold">Anulados: <t t-out="this.qty(line.cancelled)"/></small>
+                                            </span>
+                                            <i t-if="line.state === 'ready'" class="fa fa-check text-success"/>
+                                            <i t-elif="line.state === 'preparing'" class="fa fa-fire text-warning"/>
+                                        </button>
+                                    </li>
+                                </ul>
+                                <button t-if="!ticket.held" t-attf-class="btn btn-lg btn-{{ column.css }} w-100 o_kds_advance" t-on-click="() => this.advance(ticket, column.target)" t-out="column.button"/>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

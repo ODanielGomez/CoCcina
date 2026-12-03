@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_kds_station_user,pos.kds.station.user,pos.kds.station,pos_cocina_comunidad.group_kds_user,r,
+access_kds_station_manager,pos.kds.station.manager,pos.kds.station,point_of_sale.group_pos_manager,crud,
+rule_kds_station_company,Estaciones multicompañía,pos.kds.station,,crud,"[('company_id', 'in', company_ids)]"
+access_kds_status_user,pos.kds.status.user,pos.kds.status,point_of_sale.group_pos_user,r,
+access_kds_status_manager,pos.kds.status.manager,pos.kds.status,point_of_sale.group_pos_manager,crud,
+rule_kds_status_company,Estados multicompañía,pos.kds.status,,crud,"[('company_id', 'in', company_ids)]"

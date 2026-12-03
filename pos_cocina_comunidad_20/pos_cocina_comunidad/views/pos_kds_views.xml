@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_kds_station_kanban" model="ir.ui.view">
+        <field name="name">pos.kds.station.kanban</field>
+        <field name="model">pos.kds.station</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-4"/>
+                        <field name="pos_config_ids" widget="many2many_tags" groups="point_of_sale.group_pos_user"/>
+                        <field name="pos_category_ids" widget="many2many_tags"/>
+                        <button name="action_open_screen" type="object" class="btn btn-primary mt-2">Abrir pantalla</button>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="pos_kds_station_list" model="ir.ui.view">
+        <field name="name">pos.kds.station.list</field>
+        <field name="model">pos.kds.station</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="pos_config_ids" widget="many2many_tags" groups="point_of_sale.group_pos_user"/>
+                <field name="pos_category_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pos_kds_station_form" model="ir.ui.view">
+        <field name="name">pos.kds.station.form</field>
+        <field name="model">pos.kds.station</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_screen" type="object" string="Abrir pantalla" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Cocina caliente"/></h1></div>
+                    <group>
+                        <group string="Qué se muestra">
+                            <field name="pos_config_ids" widget="many2many_tags" placeholder="Todos" groups="point_of_sale.group_pos_user"/>
+                            <field name="pos_category_ids" widget="many2many_tags" placeholder="Todas"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Comportamiento">
+                            <field name="warn_minutes"/>
+                            <field name="late_minutes"/>
+                            <field name="history_hours"/>
+                            <field name="sound"/>
+                            <field name="notify_pos"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">Después de cambiar estaciones o categorías, recargue el Punto de Venta.</div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="pos_kds_status_list" model="ir.ui.view">
+        <field name="name">pos.kds.status.list</field>
+        <field name="model">pos.kds.status</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="station_id"/>
+                <field name="product_id"/>
+                <field name="state"/>
+                <field name="start_date"/>
+                <field name="ready_date"/>
+                <field name="done_date"/>
+                <field name="prep_minutes"/>
+            </list>
+        </field>
+    </record>
+    <record id="pos_kds_status_pivot" model="ir.ui.view">
+        <field name="name">pos.kds.status.pivot</field>
+        <field name="model">pos.kds.status</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="station_id" type="row"/>
+                <field name="prep_minutes" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_pos_kds_screens" model="ir.actions.act_window">
+        <field name="name">Pantallas de cocina</field>
+        <field name="res_model">pos.kds.station</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+    <record id="action_pos_kds_status" model="ir.actions.act_window">
+        <field name="name">Tiempos de preparación</field>
+        <field name="res_model">pos.kds.status</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('ready_date', '!=', False)]</field>
+    </record>
+
+    <menuitem id="menu_kds_root" name="Cocina" sequence="51"
+        web_icon="pos_cocina_comunidad,static/description/icon.png"
+        groups="pos_cocina_comunidad.group_kds_user"/>
+    <menuitem id="menu_kds_screens" name="Pantallas" parent="menu_kds_root"
+        action="action_pos_kds_screens" sequence="10"/>
+    <menuitem id="menu_kds_report" name="Tiempos de preparación" parent="menu_kds_root"
+        action="action_pos_kds_status" sequence="20" groups="point_of_sale.group_pos_manager"/>
+</odoo>

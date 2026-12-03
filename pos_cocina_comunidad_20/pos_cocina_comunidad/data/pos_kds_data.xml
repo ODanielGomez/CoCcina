@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="station_main" model="pos.kds.station">
+        <field name="name">Cocina principal</field>
+    </record>
+</odoo>

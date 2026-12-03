@@ -1,0 +1,115 @@
+.o_kds {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #1e2229;
+    color: #f4f5f7;
+
+    h2, h3, h4 { color: inherit; }
+}
+.o_kds_header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1rem;
+    background: #111318;
+}
+.o_kds_body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: .75rem;
+    padding: .75rem;
+    overflow-x: auto;
+}
+.o_kds_totals {
+    flex: 0 0 220px;
+    overflow-y: auto;
+    padding: .75rem;
+    border-radius: .5rem;
+    background: #2a2f39;
+}
+.o_kds_total {
+    display: flex;
+    gap: .75rem;
+    padding: .4rem 0;
+    border-bottom: 1px solid #424957;
+
+    strong { min-width: 2ch; font-size: 1.3rem; }
+}
+.o_kds_column {
+    display: flex;
+    flex: 1 0 280px;
+    flex-direction: column;
+    min-height: 0;
+}
+.o_kds_column_title {
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    font-size: 1.1rem;
+}
+.o_kds_cards {
+    flex: 1;
+    overflow-y: auto;
+}
+.o_kds_card {
+    margin-bottom: .75rem;
+    padding: .75rem;
+    border: 3px solid transparent;
+    border-radius: .5rem;
+    background: #fff;
+    color: #1e2229;
+
+    &.o_kds_warn { border-color: #f0ad4e; }
+    &.o_kds_late {
+        border-color: #d9534f;
+        .o_kds_timer { background: #d9534f; color: #fff; }
+    }
+}
+.o_kds_card_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+.o_kds_timer {
+    padding: .1rem .5rem;
+    border-radius: .3rem;
+    background: #e9ecef;
+    font-variant-numeric: tabular-nums;
+    font-weight: bold;
+}
+.o_kds_note {
+    color: #9a5b00;
+    font-weight: bold;
+}
+.o_kds_lines {
+    margin: .5rem 0;
+    padding: 0;
+    list-style: none;
+}
+.o_kds_line {
+    display: flex;
+    gap: .75rem;
+    width: 100%;
+    padding: .5rem .25rem;
+    border: 0;
+    border-top: 1px solid #dee2e6;
+    background: transparent;
+    color: inherit;
+    text-align: start;
+
+    .o_kds_qty { min-width: 2ch; font-size: 1.3rem; }
+    .o_kds_name { font-size: 1.1rem; font-weight: 600; }
+    &.o_kds_line_preparing { background: #fff6e0; }
+    &.o_kds_line_ready { background: #e6f6ea; }
+    &.o_kds_line_held { opacity: .5; cursor: default; }
+    &.o_kds_line_void .o_kds_name { text-decoration: line-through; }
+}
+@media (max-width: 767px) {
+    .o_kds_body { flex-direction: column; overflow-y: auto; }
+    .o_kds_totals, .o_kds_column { flex: 0 0 auto; }
+    .o_kds_cards { overflow: visible; }
+}
