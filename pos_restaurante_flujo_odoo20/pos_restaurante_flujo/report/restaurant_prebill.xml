@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_restaurant_prebill" model="ir.actions.report">
+        <field name="name">Pre-cuenta restaurante</field>
+        <field name="model">pos.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pos_restaurante_flujo.report_restaurant_prebill</field>
+        <field name="report_file">pos_restaurante_flujo.report_restaurant_prebill</field>
+        <field name="print_report_name">'Precuenta - %s' % (object.pos_reference or object.name)</field>
+    </record>
+
+    <template id="report_restaurant_prebill">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="order">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Pre-cuenta</h2>
+                        <p><strong t-esc="order.config_id.name"/> · <span t-esc="order.pos_reference or order.name"/></p>
+                        <p t-if="order.table_id">Mesa: <strong t-esc="order.table_id.name"/></p>
+                        <table class="table table-sm">
+                            <thead><tr><th>Producto</th><th class="text-end">Cant.</th><th class="text-end">Total</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="order.lines" t-as="line">
+                                    <td t-esc="line.full_product_name"/>
+                                    <td class="text-end" t-esc="line.qty"/>
+                                    <td class="text-end" t-esc="line.price_subtotal_incl" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3 class="text-end">Total: <span t-esc="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></h3>
+                        <p t-if="order.config_id.restaurant_tip_suggestions">Propina sugerida: <span t-esc="order.config_id.restaurant_tip_suggestions"/> %</p>
+                        <p class="text-muted">Este documento no equivale a factura ni comprobante de pago.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

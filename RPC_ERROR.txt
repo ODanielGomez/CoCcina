@@ -2,7 +2,7 @@ RPC_ERROR
 
 Odoo Server Error
 
-Occurred on localhost:8069 on model ir.module.module on 04/Dec/2026 16:29:29
+Occurred on localhost:8069 on model ir.module.module on 04/Dec/2026 17:02:02
 
 Traceback (most recent call last):
   File "/usr/lib/python3/dist-packages/odoo/http/router.py", line 452, in serve_db
@@ -48,21 +48,16 @@ Traceback (most recent call last):
     load_data(env, idref, 'init', kind='data', package=package)
   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 57, in load_data
     convert_file(env, package.name, filename, idref, mode, noupdate=kind == 'demo')
-  File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 714, in convert_file
-    convert_csv_import(env, module, pathname, fp.read(), idref, mode, noupdate)
-  File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 771, in convert_csv_import
-    result = env[model].with_context(**context).load(fields, datas)
-             ~~~^^^^^^^
-  File "/usr/lib/python3/dist-packages/odoo/orm/environments.py", line 109, in __getitem__
-    return self.registry[model_name](self, (), ())
-           ~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 404, in __getitem__
-    return self.models[model_name]
-           ~~~~~~~~~~~^^^^^^^^^^^^
-KeyError: 'ir.model.access'
+  File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 712, in convert_file
+    with file_open(pathname, 'rb', env=env) as fp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/odoo/tools/misc.py", line 279, in file_open
+    return open(path, mode, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addons/pos_restaurante_flujo/security/ir.model.access.csv'
 
 The above server error caused the following client error:
 RPC_ERROR: Odoo Server Error
     RPC_ERROR
-        at makeErrorFromResponse (http://localhost:8069/web/assets/976a485/web.assets_web.min.js:3326:165)
-        at XMLHttpRequest.<anonymous> (http://localhost:8069/web/assets/976a485/web.assets_web.min.js:3333:13)
+        at makeErrorFromResponse (http://localhost:8069/web/assets/5c357b5/web.assets_web.min.js:3326:165)
+        at XMLHttpRequest.<anonymous> (http://localhost:8069/web/assets/5c357b5/web.assets_web.min.js:3333:13)

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_config_form_restaurant_workflow" model="ir.ui.view">
+        <field name="name">pos.config.form.restaurant.workflow</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='pos_interface']" position="inside">
+                <group string="Flujo de restaurante">
+                    <field name="restaurant_workflow_enabled"/>
+                    <field name="restaurant_tip_product_id" invisible="not restaurant_workflow_enabled"/>
+                    <field name="restaurant_tip_suggestions" invisible="not restaurant_workflow_enabled"/>
+                    <field name="restaurant_consumption_mode" invisible="not restaurant_workflow_enabled"/>
+                    <div class="text-muted" invisible="not restaurant_workflow_enabled">
+                        Para la propina cree un producto de servicio disponible en POS y asígnele una cuenta contable exclusiva.
+                        La fabricación se crea en borrador al entregar y debe confirmarse desde Fabricación.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_form_restaurant_workflow" model="ir.ui.view">
+        <field name="name">pos.order.form.restaurant.workflow</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mark_restaurant_sent" type="object" string="Enviar a cocina" class="btn-secondary" invisible="restaurant_service_status != 'draft'"/>
+                <button name="action_mark_restaurant_ready" type="object" string="Listo" class="btn-primary" invisible="restaurant_service_status not in ('draft', 'sent')"/>
+                <button name="action_mark_restaurant_delivered" type="object" string="Entregado" class="btn-success" invisible="restaurant_service_status not in ('sent', 'ready')"/>
+                <button name="action_restaurant_prebill" type="object" string="Imprimir pre-cuenta" class="btn-secondary"/>
+                <button name="action_view_restaurant_manufacturing" type="object" string="Fabricaciones" invisible="restaurant_mrp_count == 0"/>
+                <field name="restaurant_service_status" widget="statusbar" statusbar_visible="draft,sent,ready,delivered,paid"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Servicio de restaurante">
+                    <field name="kitchen_sent_at" readonly="1"/>
+                    <field name="kitchen_ready_at" readonly="1"/>
+                    <field name="delivered_at" readonly="1"/>
+                    <field name="restaurant_mrp_count" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_payment_method_form_bold" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.bold.qr</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Bold QR">
+                    <field name="bold_qr_enabled"/>
+                    <field name="bold_qr_integration_status" invisible="not bold_qr_enabled"/>
+                    <div class="text-muted" invisible="not bold_qr_enabled">La primera versión usa confirmación manual. La consulta automática del QR requiere credenciales y API oficial de Bold.</div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
